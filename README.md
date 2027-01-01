@@ -24,7 +24,11 @@ Arabic, right to left, built for a phone. This README is in English so the code 
 
 ## Screens
 
-The form page and the admin panel as they are live:
+![The public form at desktop width](screenshots/form-desktop.png)
+
+![The public form at phone width](screenshots/form-mobile.png)
+
+Both are the public form at https://sawaed-members.pages.dev, captured on 1 January 2027, empty and with no member's data in frame. The admin panel is not pictured: it shows real members' names, national IDs, phone numbers and photos.
 
 | | |
 | --- | --- |
