@@ -1,4 +1,4 @@
-# Sawaed membership form — استمارة عضوية سواعد
+# Sawaed membership form
 
 The online version of Sawaed Shabab Masr's paper membership form. A member opens one link, fills in their details and uploads a photo; the system checks the national ID for duplicates, gives the form the next number, and puts the data into an exact replica of the paper form. The administrator opens a password-protected panel, searches and filters the members, and exports the forms as PDF or Excel.
 
@@ -14,8 +14,8 @@ Arabic, right to left, built for a phone. This README is in English so the code 
 
 - **One page, one link.** A member fills in the form the paper version asks for — personal details, address, study, committee, skills, previous training, level, talents, competitions — plus a required personal photo. No account, no app.
 - **Checks before it saves.** The name must be at least three parts, the national ID exactly 14 digits, the mobile 11 digits starting with 01, the address complete, a committee chosen and a photo attached. Arabic-Indic digits are converted first.
-- **No duplicates.** A national ID that already exists gets «انت مسجل بياناتك من قبل» instead of a second record.
-- **Sequential numbering.** Each accepted form gets the next number, and everything downstream uses it: «استمارة 12» in the panel, the PDF heading, the exported file name.
+- **No duplicates.** A national ID that already exists gets "you are already registered" instead of a second record.
+- **Sequential numbering.** Each accepted form gets the next number, and everything downstream uses it: "Form 12" in the panel, the PDF heading, the exported file name.
 - **A photo that stays small.** The browser downscales the picture to 480 × 640 JPEG at 0.82 quality before sending it, so a phone photo does not arrive as 8 MB.
 - **An admin panel** with search over name/number/phone/national ID, committee filters, per-member cards, multi-select, and PDF and Excel export for everything or just the selected forms.
 - **A privacy line** under the send button and a WhatsApp button to the system administrator.
@@ -58,7 +58,7 @@ Upload the folder to a Cloudflare Pages project and provide the `/api/*` functio
 ## Why these choices
 
 - **One page with everything inline.** The audience is members on their phones at a training or at home; one request, no framework, no hydration, and the form is usable the moment it paints.
-- **The paper form's questions, unchanged.** The questions are the ones Sawaed already asks on paper, in the same order, so nobody has to relearn what "بياناتك" means and the exported form can replace the paper one without a meeting.
+- **The paper form's questions, unchanged.** The questions are the ones Sawaed already asks on paper, in the same order, so nobody has to relearn what "your details" means and the exported form can replace the paper one without a meeting.
 - **Duplicates handled by national ID.** Two members with the same national ID is always a mistake, and it is the one field that identifies a person unambiguously in Egypt.
 - **Numbering on the server.** The form number is a real sequence the organisation uses on paper; it has to be assigned once, centrally, or two members get the same number.
 - **The photo is compressed in the browser.** It keeps the upload small on a weak connection and keeps the stored record light, without asking the member to resize anything themselves.
