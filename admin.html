@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>لوحة الإدارة - سواعد شباب مصر</title>
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8B1A1A;--red-d:#6d1414;--navy:#1e2a45;--ink:#221f1f;--mut:#666;--line:#d9d2c9;--bg:#f6f3ef;--card:#fff;--green:#1e7e34}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);direction:rtl;line-height:1.7}
+.wrap{max-width:1400px;margin:0 auto;padding:16px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.center{text-align:center}
+h3.sect{background:var(--navy);color:#fff;border-right:5px solid var(--red);border-radius:8px;padding:8px 12px;font-weight:700;font-size:.95rem;margin-bottom:12px}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:700;margin-bottom:5px;font-size:.9rem}
+.field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+.field input:focus{outline:2px solid #8b1a1a55;border-color:var(--red)}
+.btn{display:block;width:100%;padding:12px;background:var(--red);color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:800;cursor:pointer;font-family:inherit}
+.btn:disabled{opacity:.55}
+.mini{width:auto;padding:9px 14px;font-size:.85rem;display:inline-block;font-weight:700}
+.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.msg{display:none;text-align:center;padding:9px;border-radius:8px;font-size:.9rem;margin-top:10px}
+.msg.err{background:#fdeaea;border:1px solid #e5b4b4;color:var(--red)}
+.msg.show{display:block}
+/* login screen */
+.loginwrap{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px 14px}
+.logincard{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--red);border-radius:12px;padding:28px 22px 22px;text-align:center}
+.llogo{width:66px;height:66px;object-fit:contain;margin:0 auto 8px;display:block}
+.lorg{font-size:.78rem;color:var(--mut);font-weight:600}
+.ltitle{font-size:1.3rem;font-weight:800;color:var(--navy);margin-top:6px}
+.lsub{font-size:.85rem;color:var(--mut);margin:4px 0 20px}
+.logincard .field{text-align:right;margin-bottom:14px}
+.pwbox{position:relative}
+.pwbox input{padding-left:46px}
+#pwToggle{position:absolute;left:6px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;padding:7px;color:#8a8a8a;display:flex;border-radius:8px}
+#pwToggle:hover{color:var(--red)}
+#pwToggle:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+#pwToggle svg{width:20px;height:20px;display:block}
+.lfoot{margin-top:18px;font-size:.72rem;color:#b0aca7;font-weight:600}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;vertical-align:-3px;margin-left:8px;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+/* header */
+.head{display:flex;align-items:center;gap:12px;border-top:5px solid var(--red)}
+.hlogo{width:48px;height:48px;object-fit:contain}
+.htxt{flex:1;min-width:0}
+.htitle{font-weight:800;font-size:1.2rem;color:var(--navy)}
+.hsub{font-size:.76rem;color:var(--mut);font-weight:600;margin-top:2px}
+.count{background:var(--navy);color:#fff;font-weight:800;font-size:.85rem;padding:4px 14px;border-radius:999px}
+/* search + filters */
+.tools{display:flex;flex-direction:column;gap:10px;margin-bottom:0}
+.search{position:relative}
+.search::before{content:'';position:absolute;right:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;opacity:.45;pointer-events:none;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23666" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>') no-repeat center/contain}
+#q{width:100%;padding:10px 40px 10px 14px;border:1px solid var(--line);border-radius:8px;font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink)}
+#q:focus{outline:2px solid #8b1a1a55;border-color:var(--red)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#666;border-radius:8px;padding:7px 14px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit}
+.chip.on{border-color:var(--red);background:#fbf1f1;color:var(--red)}
+/* submissions */
+.sub{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center;transition:border-color .15s}
+.sub.sel{border-color:var(--red);background:#fdf7f5}
+.thumb{width:60px;height:74px;object-fit:cover;border-radius:8px;background:#f0efed;flex:0 0 auto;border:1px solid var(--line)}
+.info{flex:1;min-width:0}
+.nm{font-weight:800;font-size:1.02rem;line-height:1.5;color:var(--navy)}
+.row2{display:flex;align-items:center;gap:7px;margin-top:3px;flex-wrap:wrap}
+.fnum{background:var(--navy);color:#fff;font-weight:700;font-size:.72rem;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.com{font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.meta{font-size:.78rem;color:#888;margin-top:5px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.meta .ph{direction:ltr;unicode-bidi:embed}
+.subacts{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}
+.selbox{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.selbox input{width:20px;height:20px;accent-color:var(--red);cursor:pointer}
+.selbox span{font-size:.66rem;color:var(--mut);font-weight:600}
+.open{color:var(--red);text-decoration:none;font-size:.78rem;font-weight:700;white-space:nowrap;border:1.5px solid var(--red);padding:6px 12px;border-radius:999px;background:#fff}
+.empty{display:none;text-align:center;color:var(--mut);padding:26px 10px;font-size:.9rem}
+/* export */
+.selall{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700;cursor:pointer;margin-bottom:4px}
+.selall input{width:19px;height:19px;accent-color:var(--red)}
+.exgroup{margin-top:10px}
+.exlbl{font-size:.76rem;color:var(--mut);font-weight:700;margin-bottom:6px}
+.exrow{display:flex;gap:8px}
+.exrow .mini{flex:1;text-align:center;padding:11px 8px;border-radius:10px;font-weight:800;font-size:.88rem}
+#pdfBtn{background:var(--red)}
+#csvBtn{background:var(--green)}
+#pdfSelBtn,#csvSelBtn{background:#fff}
+.foot{text-align:center;margin-top:4px}
+/* all sizes: stacked full-width sections, one submission per row */
+/* subtle motion */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.logincard{animation:fadeUp .4s ease both}
+#app>.card,#app>.panels{animation:fadeUp .4s ease both}
+.sub{animation:fadeUp .35s ease both}
+.btn,.chip,.open{transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:not(:disabled):active,.chip:active,.open:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div id="loginCard" class="loginwrap">
+  <div class="logincard">
+    <img src="/logo.png" alt="شعار سواعد شباب مصر" class="llogo">
+    <div class="lorg">كيان سواعد شباب مصر — محافظة المنوفية</div>
+    <h1 class="ltitle">لوحة الإدارة</h1>
+    <p class="lsub">منطقة خاصة بإدارة استمارات العضوية</p>
+    <div class="field">
+      <label for="pw">كلمة المرور</label>
+      <div class="pwbox">
+        <input type="password" id="pw" autocomplete="current-password" placeholder="أدخل كلمة المرور">
+        <button type="button" id="pwToggle" aria-label="إظهار كلمة المرور" aria-pressed="false">
+          <svg id="eyeOn" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg id="eyeOff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="msg err" id="loginMsg">كلمة المرور غير صحيحة، حاول مرة أخرى</div>
+    <button class="btn" id="loginBtn">دخول</button>
+    <div class="lfoot">سواعد شباب مصر</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div id="app" style="display:none">
+    <div class="card head">
+      <img src="/logo.png" alt="سواعد" class="hlogo">
+      <div class="htxt">
+        <div class="htitle">لوحة إدارة الاستمارات</div>
+        <div class="hsub">كيان سواعد شباب مصر — محافظة المنوفية</div>
+      </div>
+      <span class="count" id="count">0</span>
+    </div>
+
+    <div class="panels">
+    <div class="card">
+      <h3 class="sect">البحث والفلترة</h3>
+      <div class="tools" style="margin-bottom:0">
+        <div class="search"><input type="search" id="q" placeholder="ابحث بالاسم أو رقم الاستمارة أو التليفون..."></div>
+        <div class="filters" id="filters">
+          <button class="chip on" data-c="">الكل</button>
+          <button class="chip" data-c="الموارد البشرية">الموارد البشرية</button>
+          <button class="chip" data-c="العلاقات العامة">العلاقات العامة</button>
+          <button class="chip" data-c="التنظيم">التنظيم</button>
+          <button class="chip" data-c="الميديا">الميديا</button>
+          <button class="chip" data-c="التدريب">التدريب</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="sect">التصدير</h3>
+      <label class="selall"><input type="checkbox" id="selAll"> تحديد الكل</label>
+      <div class="exgroup">
+        <div class="exlbl">كل الاستمارات</div>
+        <div class="exrow">
+          <button class="btn mini" id="pdfBtn">تصدير PDF</button>
+          <button class="btn mini" id="csvBtn">تصدير Excel</button>
+        </div>
+      </div>
+      <div class="exgroup">
+        <div class="exlbl">المحدد (<span id="selCount">0</span>)</div>
+        <div class="exrow">
+          <button class="btn mini ghost" id="pdfSelBtn" disabled>PDF المحدد</button>
+          <button class="btn mini ghost" id="csvSelBtn" disabled>Excel المحدد</button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="card">
+      <h3 class="sect">الاستمارات المسجلة</h3>
+      <div id="list"></div>
+      <div class="empty" id="empty">لا توجد نتائج مطابقة</div>
+    </div>
+    <div class="foot"><button class="btn mini ghost" id="logoutBtn">تسجيل الخروج</button></div>
+  </div>
+</div>
+
+
+
+<script>
+const $ = id => document.getElementById(id);
+const COM_COLORS = {
+  'الموارد البشرية':'#6d28d9',
+  'العلاقات العامة':'#0369a1',
+  'التنظيم':'#b45309',
+  'الميديا':'#be185d',
+  'التدريب':'#15803d'
+};
+const COM_BG = {
+  'الموارد البشرية':'#f3e8ff',
+  'العلاقات العامة':'#e0f2fe',
+  'التنظيم':'#fef3c7',
+  'الميديا':'#fce7f3',
+  'التدريب':'#dcfce7'
+};
+let rows = [], filterCom = '', searchQ = '';
+const selected = new Set();
+
+async function api(url, opts) {
+  const r = await fetch(url, opts);
+  if (r.status === 401) { showLogin(); throw new Error('auth'); }
+  return r.json();
+}
+function showLogin(){ $('loginCard').style.display='flex'; $('app').style.display='none'; }
+function showApp(){ $('loginCard').style.display='none'; $('app').style.display='block'; }
+
+$('pwToggle').onclick = () => {
+  const i = $('pw'), show = i.type === 'password';
+  i.type = show ? 'text' : 'password';
+  $('eyeOn').style.display = show ? 'none' : 'block';
+  $('eyeOff').style.display = show ? 'block' : 'none';
+  $('pwToggle').setAttribute('aria-pressed', show ? 'true' : 'false');
+  $('pwToggle').setAttribute('aria-label', show ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور');
+  i.focus();
+};
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginBtn').click(); });
+$('loginBtn').onclick = async () => {
+  $('loginMsg').classList.remove('show');
+  const pw = $('pw').value;
+  if (!pw) return;
+  const btn = $('loginBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>جاري الدخول...';
+  try {
+    const r = await fetch('/api/admin/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password: pw }) });
+    if (r.ok) { $('pw').value=''; showApp(); loadSubs(); }
+    else { $('loginMsg').textContent = 'كلمة المرور غير صحيحة، حاول مرة أخرى'; $('loginMsg').classList.add('show'); }
+  } catch (e) {
+    $('loginMsg').textContent = 'تعذر الاتصال بالخادم، حاول مرة أخرى';
+    $('loginMsg').classList.add('show');
+  }
+  btn.disabled = false;
+  btn.textContent = 'دخول';
+};
+$('logoutBtn').onclick = async () => { await fetch('/api/admin/logout',{method:'POST'}); showLogin(); };
+
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  document.querySelectorAll('#filters .chip').forEach(c => c.classList.remove('on'));
+  b.classList.add('on'); filterCom = b.dataset.c; render();
+});
+$('q').addEventListener('input', () => { searchQ = $('q').value.trim(); render(); });
+
+function fmtDate(iso){ return new Date(iso).toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}); }
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function visible(){
+  const q = searchQ;
+  return rows.filter(r => {
+    if (filterCom && r.committee !== filterCom) return false;
+    if (q) {
+      const hay = (r.full_name||'') + ' ' + (r.form_number||'') + ' ' + (r.phone||'') + ' ' + (r.national_id||'');
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function render(){
+  const vs = visible();
+  $('count').textContent = vs.length === rows.length ? rows.length : vs.length + ' / ' + rows.length;
+  $('empty').style.display = vs.length ? 'none' : 'block';
+  $('list').innerHTML = vs.map(r => {
+    const cc = COM_COLORS[r.committee] || '#555';
+    const cb = COM_BG[r.committee] || '#eee';
+    return `<div class="sub ${selected.has(r.id)?'sel':''}">
+      <img class="thumb" loading="lazy" src="/api/admin/photo?id=${r.id}" alt="">
+      <div class="info">
+        <div class="nm">${esc(r.full_name)}</div>
+        <div class="row2">
+          <span class="fnum">استمارة ${r.form_number}</span>
+          <span class="com" style="color:${cc};background:${cb}">${esc(r.committee||'')}</span>
+        </div>
+        <div class="meta"><span class="ph">${esc(r.phone||'')}</span><span style="flex-basis:100%;height:0"></span><span>${fmtDate(r.created_at)}</span></div>
+      </div>
+      <div class="subacts">
+        <label class="selbox"><input type="checkbox" class="sel" data-id="${r.id}" ${selected.has(r.id)?'checked':''}><span>تحديد</span></label>
+        <a class="open" href="/view?id=${r.id}">فتح</a>
+        <a class="open" style="background:#ecfdf5;color:#166534;border-color:#bbf7d0" href="/api/admin/export?ids=${r.id}" title="تصدير Excel">Excel</a>
+      </div>
+    </div>`;
+  }).join('');
+  bindSel();
+  updateSelUI();
+}
+
+function bindSel(){
+  document.querySelectorAll('.sel').forEach(cb => {
+    cb.onchange = () => {
+      const id = +cb.dataset.id;
+      cb.checked ? selected.add(id) : selected.delete(id);
+      cb.closest('.sub').classList.toggle('sel', cb.checked);
+      updateSelUI();
+    };
+  });
+}
+function updateSelUI(){
+  $('selCount').textContent = selected.size;
+  $('csvSelBtn').disabled = selected.size === 0;
+  $('pdfSelBtn').disabled = selected.size === 0;
+  const vs = visible();
+  $('selAll').checked = vs.length > 0 && vs.every(r => selected.has(r.id));
+}
+$('selAll').onchange = () => {
+  const vs = visible();
+  if ($('selAll').checked) vs.forEach(r => selected.add(r.id));
+  else vs.forEach(r => selected.delete(r.id));
+  render();
+};
+$('csvSelBtn').onclick = () => { location.href = '/api/admin/export?ids=' + [...selected].join(','); };
+$('csvBtn').onclick = () => { location.href = '/api/admin/export'; };
+$('pdfSelBtn').onclick = () => { window.open('/print?ids=' + [...selected].join(','), '_blank'); };
+$('pdfBtn').onclick = () => { window.open('/print', '_blank'); };
+
+async function loadSubs(){
+  const d = await api('/api/admin/list');
+  rows = d.rows || [];
+  selected.clear();
+  render();
+}
+(async () => { const s = await api('/api/admin/session'); if (s.ok) { showApp(); loadSubs(); } })();
+</script>
+</body>
+</html>

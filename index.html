@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>استمارة بيانات الأعضاء — سواعد شباب مصر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#8B1A1A; --red-dark:#6d1414; --navy:#1e2a45; --ink:#221f1f;
+  --line:#d9d2c9; --bg:#f6f3ef; --card:#ffffff;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7}
+.wrap{max-width:640px; margin:0 auto; padding:16px 14px 60px}
+.head{background:var(--card); border:1px solid var(--line); border-top:5px solid var(--red); border-radius:12px; padding:18px 16px; text-align:center; margin-bottom:14px}
+.head img{width:72px; height:auto}
+.head h1{font-size:1.25rem; font-weight:800; color:var(--navy); margin-top:6px}
+.head h2{font-size:1rem; font-weight:700; color:var(--red); margin-top:2px}
+.head p{font-size:.85rem; color:#666; margin-top:6px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:14px}
+.sec-bar{background:var(--navy); color:#fff; border-right:5px solid var(--red); border-radius:8px; padding:8px 12px; font-weight:700; font-size:1rem; margin-bottom:14px}
+label{display:block; font-weight:700; font-size:.9rem; margin:12px 0 4px}
+label .req{color:var(--red)}
+label .opt{color:#999; font-weight:400; font-size:.78rem}
+input[type=text],input[type=tel],input[type=date],textarea,select{
+  width:100%; border:1px solid var(--line); border-radius:8px; padding:10px 12px;
+  font-family:inherit; font-size:1rem; background:#fff; color:var(--ink)
+}
+input:focus,textarea:focus{outline:2px solid #8b1a1a55; border-color:var(--red)}
+textarea{min-height:76px; resize:vertical}
+.num{direction:ltr; text-align:right; font-variant-numeric:tabular-nums}
+.hint{font-size:.78rem; color:#888; margin-top:2px}
+.radios{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
+.radios label.pick{border:1px solid var(--line); border-radius:8px; padding:8px 14px; margin:0; font-weight:600; cursor:pointer; background:#fff; display:flex; align-items:center; gap:6px}
+.radios input{accent-color:var(--red)}
+.radios label.pick:has(input:checked){border-color:var(--red); background:#fbf1f1; color:var(--red)}
+.photo-box{display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:6px}
+.photo-prev{width:120px; height:150px; border:1.5px dashed #b9b0a4; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; overflow:hidden; background:#fbfaf8; font-size:.85rem; color:#999; text-align:center; cursor:pointer; margin:0}
+.photo-prev img{width:100%; height:100%; object-fit:cover}
+.photo-prev .ph-ic{font-size:1.6rem; line-height:1}
+.photo-prev .ph-hint{font-size:.68rem; color:#b3a898}
+#photo{display:none}
+button.submit{width:100%; background:var(--red); color:#fff; border:none; border-radius:10px; padding:14px; font-family:inherit; font-size:1.1rem; font-weight:800; cursor:pointer; margin-top:6px}
+button.submit:disabled{background:#b98}
+.err{background:#fdeaea; border:1px solid #e5b4b4; color:#8B1A1A; border-radius:8px; padding:10px 12px; font-size:.9rem; margin-bottom:12px; display:none}
+.privacy{font-size:.8rem;font-weight:600;color:#666;text-align:center;line-height:1.9;margin:12px 4px 0}
+.wa-wrap{text-align:center;margin-top:10px}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border:1.5px solid #1FA855;border-radius:10px;background:#fff;color:var(--navy);text-decoration:none;font-weight:700;font-size:.9rem}
+.wa-btn:active{background:#f2fbf5}
+.success{display:none; text-align:center; padding:26px 16px}
+.success .big{font-size:1.3rem; font-weight:800; color:var(--navy)}
+.success .num-badge{display:inline-block; background:var(--navy); color:#fff; border-radius:10px; padding:6px 22px; font-size:1.4rem; font-weight:800; margin:12px 0}
+.success a.btn{display:block; background:var(--red); color:#fff; text-decoration:none; border-radius:10px; padding:13px; font-weight:800; margin:10px 0 6px}
+.success a.btn2{background:#fff; color:var(--navy); border:1.5px solid var(--navy)}
+footer{text-align:center; font-size:.75rem; color:#aaa; margin-top:18px}
+/* wide screens: two-column fields (phones unchanged) */
+.fld{min-width:0}
+@media (min-width:900px){
+  .wrap{max-width:1060px}
+  #f .card{display:grid; grid-template-columns:1fr 1fr; column-gap:22px}
+  #f .card .sec-bar{grid-column:1/-1}
+  .fld.span2{grid-column:1/-1}
+}
+/* subtle motion */
+@keyframes fadeUp{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+@keyframes popIn{0%{opacity:0; transform:scale(.92)} 60%{transform:scale(1.03)} 100%{opacity:1; transform:scale(1)}}
+.head{animation:fadeUp .45s ease both}
+#f .card{animation:fadeUp .5s ease both}
+#f .card:nth-of-type(2){animation-delay:.08s}
+#f .card:nth-of-type(3){animation-delay:.16s}
+input[type=text],input[type=tel],input[type=date],textarea,select{transition:border-color .2s, box-shadow .2s}
+.radios label.pick{transition:border-color .2s, background-color .2s, color .2s, transform .12s}
+.radios label.pick:active{transform:scale(.97)}
+button.submit{transition:background-color .2s, transform .12s, box-shadow .2s}
+button.submit:not(:disabled):hover{background:var(--red-dark); box-shadow:0 4px 14px rgba(139,26,26,.25)}
+button.submit:not(:disabled):active{transform:scale(.98)}
+.wa-btn{transition:background-color .2s}
+.success.show{animation:popIn .5s ease both}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <img src="/logo.png" alt="شعار سواعد">
+    <h1>كيان سواعد شباب مصر — محافظة المنوفية</h1>
+    <h2>استمارة بيانات الأعضاء</h2>
+    <p>الاستمارة دي لأعضاء الكيان الحاليين. املأ بياناتك بالكامل وارفع صورتك الشخصية. بعد الإرسال هتظهرلك رسالة تأكيد، واللجنة هتراجع بياناتك.</p>
+  </div>
+
+  <div class="err" id="err"></div>
+
+  <form id="f" novalidate>
+    <div class="card">
+      <div class="sec-bar">أولاً: البيانات الشخصية والتواصل</div>
+
+      <div class="fld span2">
+        <label>الصورة الشخصية <span class="req">*</span> <span class="opt">(يفضّل مقاس 4×6)</span></label>
+        <div class="photo-box">
+          <label class="photo-prev" id="photoPrev" for="photo"><span class="ph-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span>صورة شخصية</span><span class="ph-hint">اضغط للاختيار</span></label>
+          <input type="file" id="photo" accept="image/*">
+        </div>
+      </div>
+
+      <div class="fld"><label for="full_name">الاسم بالكامل <span class="req">*</span></label>
+      <input type="text" id="full_name" placeholder="الاسم رباعي كما في البطاقة"></div>
+
+      <div class="fld"><label for="national_id">الرقم القومي <span class="req">*</span> <span class="opt">(14 رقم)</span></label>
+      <input type="tel" id="national_id" class="num" inputmode="numeric" maxlength="14" placeholder="14 رقم"></div>
+
+      <div class="fld"><label for="phone">رقم الهاتف (واتساب) <span class="req">*</span></label>
+      <input type="tel" id="phone" class="num" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx"></div>
+
+      <div class="fld"><label for="phone_alt">رقم هاتف بديل <span class="opt">(اختياري)</span></label>
+      <input type="tel" id="phone_alt" class="num" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx"></div>
+
+      <div class="fld"><label for="governorate">المحافظة <span class="req">*</span></label>
+      <input type="text" id="governorate" value="المنوفية"></div>
+
+      <div class="fld"><label for="city">المركز / المدينة <span class="req">*</span></label>
+      <input type="text" id="city" placeholder="مثال: الشهداء"></div>
+
+      <div class="fld"><label for="street">الشارع / القرية <span class="req">*</span></label>
+      <input type="text" id="street" placeholder="مثال: جزيرة الحجر"></div>
+
+      <div class="fld"><label for="join_date">تاريخ الانضمام</label>
+      <input type="date" id="join_date"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-bar">ثانياً: البيانات الدراسية واللجنة التنظيمية</div>
+
+      <div class="fld"><label for="college">الكلية / المعهد</label>
+      <input type="text" id="college" placeholder="مثال: كلية التجارة — جامعة المنوفية"></div>
+
+      <div class="fld"><label for="dept">الفرقة / التخصص</label>
+      <input type="text" id="dept" placeholder="مثال: الفرقة الثانية — محاسبة"></div>
+
+      <div class="fld span2"><label>اللجنة التابع لها <span class="req">*</span></label>
+      <div class="radios" id="committee">
+        <label class="pick"><input type="radio" name="committee" value="الموارد البشرية"> الموارد البشرية</label>
+        <label class="pick"><input type="radio" name="committee" value="العلاقات العامة"> العلاقات العامة</label>
+        <label class="pick"><input type="radio" name="committee" value="التنظيم"> التنظيم</label>
+        <label class="pick"><input type="radio" name="committee" value="الميديا"> الميديا</label>
+        <label class="pick"><input type="radio" name="committee" value="التدريب"> التدريب</label>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-bar">ثالثاً: المهارات والمواهب الفردية</div>
+
+      <div class="fld"><label for="skills_current">المهارات الحالية <span class="opt">(الشخصية والتقنية)</span></label>
+      <textarea id="skills_current" placeholder="مثل: التواصل، الإلقاء، التصحيح، المونتاج، التسويق، العمل الجماعي، برامج الأوفيس…"></textarea></div>
+
+      <div class="fld"><label for="skills_wanted">المهارات المطلوبة <span class="opt">(التي تحتاج اكتسابها)</span></label>
+      <textarea id="skills_wanted" placeholder="المهارات اللي حابب تتعلمها معانا"></textarea></div>
+
+      <div class="fld"><label for="talent_type">نوع الموهبة <span class="opt">(موهوب في إيه؟)</span></label>
+      <input type="text" id="talent_type" placeholder="مثال: الرسم، التصوير، الإلقاء"></div>
+
+      <div class="fld"><label>هل حصلت على تدريبات فيها؟</label>
+      <div class="radios">
+        <label class="pick"><input type="radio" name="trained" value="نعم"> نعم</label>
+        <label class="pick"><input type="radio" name="trained" value="لا"> لا</label>
+      </div>
+      <div id="trainedDetailsWrap" style="display:none">
+        <label for="trained_details">التفاصيل / الجهة</label>
+        <input type="text" id="trained_details" placeholder="اسم التدريب والجهة">
+      </div></div>
+
+      <div class="fld"><label>المستوى الحالي</label>
+      <div class="radios">
+        <label class="pick"><input type="radio" name="level" value="مبتدئ"> مبتدئ</label>
+        <label class="pick"><input type="radio" name="level" value="متوسط"> متوسط</label>
+        <label class="pick"><input type="radio" name="level" value="متقدم"> متقدم</label>
+      </div></div>
+
+      <div class="fld"><label>هل تستطيع تدريب غيرك فيها؟</label>
+      <div class="radios">
+        <label class="pick"><input type="radio" name="can_teach" value="نعم"> نعم</label>
+        <label class="pick"><input type="radio" name="can_teach" value="لا"> لا</label>
+      </div></div>
+
+      <div class="fld"><label>هل اشتركت في مسابقة؟</label>
+      <div class="radios">
+        <label class="pick"><input type="radio" name="competed" value="نعم"> نعم</label>
+        <label class="pick"><input type="radio" name="competed" value="لا"> لا</label>
+      </div>
+      <div id="compResultWrap" style="display:none">
+        <label for="competition_result">نتيجة المسابقة / المركز</label>
+        <input type="text" id="competition_result" placeholder="مثال: المركز الأول على الجمهورية">
+      </div></div>
+    </div>
+
+    <button type="submit" class="submit" id="submitBtn">إرسال الاستمارة</button>
+  </form>
+  <p class="privacy">بياناتك وصورتك محفوظة بشكل خاص ولا يطّلع عليها غير مسؤول النظام. بنطلب الرقم القومي لمنع التكرار، والصورة لاستمارة العضوية. للتصحيح أو المسح تواصل مع مدير النظام.</p>
+  <p class="wa-wrap"><a class="wa-btn" href="https://wa.me/201271619137" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1FA855"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35M12.04 21.79h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.9 9.88m8.42-18.3A11.82 11.82 0 0 0 12.03 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L.05 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41z"/></svg>تواصل مع مدير النظام</a></p>
+
+  <div class="card success" id="success">
+    <div class="big" id="successTitle">تم استلام استمارتك بنجاح</div>
+    <p id="successText" style="margin-top:8px">شكراً، بياناتك وصلت بنجاح.<br>هتتم مراجعتها من اللجنة، وهيتم التواصل معاك لو في أي تعديل مطلوب.</p>
+  </div>
+
+  <footer>كيان سواعد شباب مصر — محافظة المنوفية</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const norm = s => (s||'').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).trim();
+$('join_date').value = new Date().toISOString().slice(0,10);
+
+document.querySelectorAll('input[name=trained]').forEach(r => r.addEventListener('change', () => {
+  $('trainedDetailsWrap').style.display = (document.querySelector('input[name=trained]:checked')?.value === 'نعم') ? '' : 'none';
+}));
+document.querySelectorAll('input[name=competed]').forEach(r => r.addEventListener('change', () => {
+  $('compResultWrap').style.display = (document.querySelector('input[name=competed]:checked')?.value === 'نعم') ? '' : 'none';
+}));
+
+let photoData = null;
+$('photo').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) { photoData = null; $('photoPrev').innerHTML = '<span class="ph-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span>صورة شخصية</span><span class="ph-hint">اضغط للاختيار</span>'; return; }
+  const fail = () => {
+    photoData = null;
+    $('photoPrev').innerHTML = '<span class="ph-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a3a3a3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span>صورة شخصية</span><span class="ph-hint">اضغط للاختيار</span>';
+    showErr('مقدرناش نقرأ الصورة دي. جرب صورة تانية بصيغة JPG أو PNG.');
+    e.target.value = '';
+  };
+  const render = img => {
+    try {
+      const canvas = document.createElement('canvas');
+      const maxW = 480, maxH = 640;
+      let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) return fail();
+      const scale = Math.min(maxW / w, maxH / h, 1);
+      canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      photoData = canvas.toDataURL('image/jpeg', 0.82);
+      if (!photoData || photoData.length < 1000) return fail();
+      $('err').style.display = 'none';
+      $('photoPrev').innerHTML = '<img src="' + photoData + '">';
+    } catch (_) { fail(); }
+  };
+  const img = new Image();
+  img.onload = () => { render(img); URL.revokeObjectURL(img.src); };
+  img.onerror = () => {
+    URL.revokeObjectURL(img.src);
+    const rdr = new FileReader();
+    rdr.onload = () => {
+      const img2 = new Image();
+      img2.onload = () => render(img2);
+      img2.onerror = fail;
+      img2.src = rdr.result;
+    };
+    rdr.onerror = fail;
+    rdr.readAsDataURL(file);
+  };
+  img.src = URL.createObjectURL(file);
+});
+
+function showErr(msg){
+  const el = $('err'); el.textContent = msg; el.style.display = 'block';
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('err').style.display = 'none';
+  const v = id => norm($(id).value);
+  const radio = name => document.querySelector('input[name='+name+']:checked')?.value || '';
+  const data = {
+    full_name: v('full_name'),
+    national_id: v('national_id'),
+    phone: v('phone'),
+    phone_alt: v('phone_alt'),
+    governorate: v('governorate'),
+    city: v('city'),
+    street: v('street'),
+    join_date: $('join_date').value,
+    college: v('college'),
+    dept: v('dept'),
+    committee: radio('committee'),
+    skills_current: v('skills_current'),
+    skills_wanted: v('skills_wanted'),
+    talent_type: v('talent_type'),
+    trained: radio('trained'),
+    trained_details: v('trained_details'),
+    level: radio('level'),
+    can_teach: radio('can_teach'),
+    competed: radio('competed'),
+    competition_result: v('competition_result'),
+    photo: photoData
+  };
+  if (data.full_name.split(/\s+/).filter(Boolean).length < 3) return showErr('من فضلك اكتب الاسم ثلاثي على الأقل.');
+  if (!/^\d{14}$/.test(data.national_id)) return showErr('الرقم القومي لازم يكون 14 رقم بالظبط.');
+  if (!/^01\d{9}$/.test(data.phone)) return showErr('رقم الهاتف لازم يكون 11 رقم ويبدأ بـ 01.');
+  if (data.phone_alt && !/^01\d{9}$/.test(data.phone_alt)) return showErr('رقم الهاتف البديل لازم يكون 11 رقم ويبدأ بـ 01.');
+  if (!data.governorate || !data.city || !data.street) return showErr('من فضلك أكمل العنوان بالكامل (محافظة / مركز / شارع أو قرية).');
+  if (!data.committee) return showErr('من فضلك اختر اللجنة التابع لها.');
+  if (!data.photo) return showErr('الصورة الشخصية مطلوبة — ارفع صورتك من فضلك.');
+
+  const btn = $('submitBtn'); btn.disabled = true; btn.textContent = 'جارٍ الإرسال…';
+  try {
+    const res = await fetch('/api/submit', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(data) });
+    const out = await res.json();
+    if (!res.ok || !out.ok) throw new Error(out.error || 'حصل خطأ أثناء الإرسال. حاول تاني.');
+    if (out.duplicate) {
+      $('successTitle').textContent = 'انت مسجل بياناتك من قبل';
+      $('successText').innerHTML = 'بياناتك موجودة بالفعل عند اللجنة، مش محتاج تسجل تاني.';
+    }
+    $('f').style.display = 'none';
+    $('success').style.display = 'block';
+    $('success').classList.add('show');
+    $('success').scrollIntoView({behavior:'smooth'});
+  } catch (err) {
+    showErr(err.message || 'حصل خطأ في الاتصال. حاول تاني.');
+    btn.disabled = false; btn.textContent = 'إرسال الاستمارة';
+  }
+});
+</script>
+</body>
+</html>
