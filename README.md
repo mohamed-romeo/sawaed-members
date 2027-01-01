@@ -2,7 +2,9 @@
 
 The online version of Sawaed Shabab Masr's paper membership form. A member opens one link, fills in their details and uploads a photo; the system checks the national ID for duplicates, gives the form the next number, and puts the data into an exact replica of the paper form. The administrator opens a password-protected panel, searches and filters the members, and exports the forms as PDF or Excel.
 
-Live: https://sawaed-members.pages.dev · admin: https://sawaed-members.pages.dev/admin
+Live: https://sawaed-members.pages.dev
+
+The admin panel exists and is described in [FLOW.md](FLOW.md), but **its code is not published in this repository** and its address is not listed here. This repo is public, and the admin client is what reads and exports every member's data, so it stays private.
 
 Arabic, right to left, built for a phone. This README is in English so the code and the decisions can be read by anyone reviewing it.
 
@@ -17,7 +19,7 @@ Arabic, right to left, built for a phone. This README is in English so the code 
 - **No duplicates.** A national ID that already exists gets "you are already registered" instead of a second record.
 - **Sequential numbering.** Each accepted form gets the next number, and everything downstream uses it: "Form 12" in the panel, the PDF heading, the exported file name.
 - **A photo that stays small.** The browser downscales the picture to 480 × 640 JPEG at 0.82 quality before sending it, so a phone photo does not arrive as 8 MB.
-- **An admin panel** with search over name/number/phone/national ID, committee filters, per-member cards, multi-select, and PDF and Excel export for everything or just the selected forms.
+- **An admin panel** (not published here) with search over name/number/phone/national ID, committee filters, per-member cards, multi-select, and PDF and Excel export for everything or just the selected forms.
 - **A privacy line** under the send button and a WhatsApp button to the system administrator.
 
 ## Screens
